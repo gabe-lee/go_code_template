@@ -1,44 +1,5 @@
 package main
 
-type ExprOp uint8
-
-const (
-	EX_INVALID ExprOp = iota
-
-	EX_INIT        // @
-	EX_G_VAR       // $
-	EX_L_VAR       // $$
-	EX_ADD         // +
-	EX_SUB         // -
-	EX_DIV         // /
-	EX_MUL         // *
-	EX_MOD         // %
-	EX_POW         // ^^
-	EX_AND         // &&
-	EX_OR          // ||
-	EX_EQ          // ==
-	EX_NE          // !=
-	EX_GT          // >
-	EX_GTE         // >=
-	EX_LT          // <
-	EX_LTE         // <=
-	EX_NOT         // !
-	EX_BIT_AND     // &
-	EX_BIT_OR      // |
-	EX_BIT_XOR     // ^
-	EX_BIT_NOT     // ~
-	EX_BIT_RSH     // >>
-	EX_BIT_LSH     // <<
-	EX_APPEND      // ++
-	EX_REPEAT      // **
-	EX_OPEN_PAREN  // (
-	EX_CLOSE_PAREN // )
-	EX_OPEN_BRACK  // [
-	EX_CLOSE_BRACK // ]
-	EX_COLON       // :
-	EX_COMMA       // ,
-)
-
 //     $<var> -> get the value of a global var
 //     + -> add left and right values
 //     - -> subtract right value from left value OR arithmetic negation of following value

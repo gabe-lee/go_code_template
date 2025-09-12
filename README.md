@@ -1,5 +1,5 @@
-# go_code_template
-A code generation tool that transforms template files written in plain go (with special comments) into generated go files
+# cotemp
+A code generation tool that transforms native language files with special comment commands into generated files 
 
 ```
 # Lines that start with # are comments
