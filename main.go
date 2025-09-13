@@ -50,40 +50,40 @@ func Usage() {
 # A template operation named "Vec2_U32" that uses file "vector.gen.go" in directory "templates"
 # and generates the output in directory "vector" with filename "vec2.go"
 # with template inputs 'PKG=str="vector"', 'VTYPE=str="uint32"', 'VNAME=str="Vec2"', and 'INCLUDE_Z=bool=false'
-Vec2_U32=templates/vector.gen.go=vector/vec2.go
-  PKG=str="vector"
-  VTYPE=str="uint32"
-  VNAME=str="Vec2"
-  INCLUDE_Z=bool=false
+Vec2_U32:templates/vector.gen.go=vector/vec2.go
+  .PKG:str="vector"
+  .VTYPE:str="uint32"
+  .VNAME:str="Vec2"
+  .INCLUDE_Z:bool=false
 `)
 	fmt.Fprintf(os.Stderr, "===========================================\n\n")
 	fmt.Fprintf(os.Stderr, "Template example (templates/vector.gen.go):\n")
 	fmt.Fprintf(os.Stderr, "===========================================")
 	fmt.Fprintf(os.Stderr, `
-//#REPLACE# package $PKG
+//[REPLACE] package $PKG
 package placeholder
 
-//#REPLACE# type VType $VTYPE
+//[REPLACE] type VType $VTYPE
 type VType float32
 
-//#REPLACE# type $VNAME struct {
+//[REPLACE] type $VNAME struct {
 type Vector struct {
     X VType
     Y VType
-    //#IF# $INCLUDE_Z
+    //[IF] $INCLUDE_Z
     Z VType
-    //#ENDIF#
+    //[-IF]
 }
 
-//#REPLACE# func (this $VNAME) Add(other $VNAME) $VNAME {
+//[REPLACE] func (this $VNAME) Add(other $VNAME) $VNAME {
 func (this Vector) Add(other Vector) Vector {
-    //#REPLACE# var result $VNAME
+    //[REPLACE] var result $VNAME
     var result Vector
     result.X = this.X + other.X
     result.Y = this.Y + other.Y
-    //#IF# $INCLUDE_Z
+    //[IF] $INCLUDE_Z
     result.Z = this.Z + other.Z
-    //#ENDIF#
+    //[-IF]
     return result
 }
 `)
@@ -114,6 +114,7 @@ func (this Vec2) Add(other Vec2) Vec2 {
 func main() {
 	log.SetFlags(0)
 	log.SetPrefix(logprefix)
+	log.SetOutput(os.Stderr)
 	flag.Usage = Usage
 	flag.Parse()
 	if *help {
@@ -155,7 +156,7 @@ func main() {
 		if (b1 >= 'a' && b1 <= 'z') || (b1 >= 'A' && b1 <= 'Z') || (b1 >= '0' && b1 <= '9') || b1 == '_' {
 			parts := bytes.Split(line, []byte{'='})
 			if len(parts) != 3 {
-				log.Printf("WARNING: %s:%d:%d => the pattern `<operation>=<template>=<output>` to define a template operation is malformed", *opfileName, opLine, 1)
+				log.Printf("WARNING: %s:%d:%d => the pattern `<operation>:<template>=<output>` to define a template operation is malformed", *opfileName, opLine, 1)
 				continue
 			}
 			opName := parts[0]
