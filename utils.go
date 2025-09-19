@@ -2,7 +2,7 @@ package main
 
 import (
 	"log"
-	"os"
+	"unsafe"
 )
 
 var byte_to_hex = [512]byte{
@@ -60,5 +60,41 @@ func LogFatal(op string, file string, col uint32, row uint32, fmt string, args .
 	fullArgs = append(fullArgs, any(op), any(file), any(row), any(col))
 	fullArgs = append(fullArgs, args...)
 	log.Printf("\x1b[1;91mFATAL: %s : %s:%d:%d => "+fmt+"\x1b[0m\n", fullArgs...)
-	os.Exit(2)
+	panic(struct{}{})
+}
+
+func ByteIsEndOfLine(b byte) bool {
+	switch b {
+	case '\n', '\v', '\f':
+		return true
+	default:
+		return false
+	}
+}
+func ByteIsSpace(b byte) bool {
+	switch b {
+	case ' ', '\t', '\n', '\v', '\f', '\r':
+		return true
+	default:
+		return false
+	}
+}
+func ByteIsInlineSpace(b byte) bool {
+	switch b {
+	case ' ', '\t':
+		return true
+	default:
+		return false
+	}
+}
+
+func Bool2Num[T ~uint | ~uint8 | ~uint16 | ~uint32 | ~uint64 | ~uintptr | ~int | ~int8 | ~int16 | ~int32 | ~int64](val bool) T {
+	return *(*T)(unsafe.Pointer(&val))
+}
+func Bools2Flags[T ~uint | ~uint8 | ~uint16 | ~uint32 | ~uint64 | ~uintptr](flags ...bool) T {
+	var out T
+	for i, f := range flags {
+		out |= (*(*T)(unsafe.Pointer(&f))) << i
+	}
+	return out
 }

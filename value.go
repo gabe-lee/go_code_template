@@ -162,6 +162,7 @@ const (
 	T_FLOAT
 	T_STRING
 	T_LIST
+	T_BLOCK
 )
 
 var TYPE_NAME = [...]string{
@@ -173,4 +174,5 @@ var TYPE_NAME = [...]string{
 	T_FLOAT:   "float",
 	T_STRING:  "string",
 	T_LIST:    "list",
+	T_BLOCK:   "block",
 }
